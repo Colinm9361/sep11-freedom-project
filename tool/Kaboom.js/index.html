@@ -12,9 +12,9 @@ const JUMP_FORCE = 960
 const SPEED = 500
 
 // Load assets 
-loadMusic("pump", "Sound/pump.mp3");
 loadSprite("papa", "Sprites/papa.png")
 loadSprite("bumpy", "Sprites/bumpy.png")
+loadSound("pumpHit", "Sound/pump.mp3")
 
 // Game Scene
 scene("game", () => {
@@ -83,7 +83,7 @@ scene("game", () => {
 
   player.onCollide("enemy", (enemy) => {
     destroy(enemy)
-    play("pump")
+    play("pumpHit")
   })
 
     // Collision
