@@ -22,6 +22,9 @@
 ### Nov/27/26
 * I finally began making my code, and was able to import my own png sprite, in my runner, altered the colors, and got the code to function without breaking. Learning how the LoadSprite() code works, creating, `loadSprite("papa", "Sprites/papa.png")`. Next, ill learn how to make the sprite animated. If not, ill try to add coins, or like abilities and such.
 
+### Nov/28/26:
+* After setting up my new sprite, I added a new sprite, and added sound to it upon touch. Like, `player.onCollide("enemy", (enemy) => {destroy(enemy)play("pumpHit")})` & `loadSound("pumpHit", "Sound/pump.mp3")` which loads a sound to my entity.
+
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc

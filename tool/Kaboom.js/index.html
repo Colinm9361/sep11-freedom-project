@@ -7,6 +7,7 @@ import kaboom from "https://unpkg.com/kaboom@3000.0.1/dist/kaboom.mjs";
 kaboom()
 setBackground(255, 234, 168)
 
+// General setup
 const FLOOR_HEIGHT = 48
 const JUMP_FORCE = 960
 const SPEED = 500
@@ -20,7 +21,7 @@ loadSound("pumpHit", "Sound/pump.mp3")
 scene("game", () => {
     setGravity(2400)
 
-    // Add player inside the scene (renamed to "player" so all your functions match)
+    // Add player inside the scene (renamed to "player" so all functions for the sprite match)
     const player = add([
         sprite("papa"),
         pos(80, 40),
