@@ -48,12 +48,11 @@ scene("game", () => {
     onClick(jump)
 
     function spawnTree() {
-        add([
-			 polygon([
-        vec2(0, -50),   // Top point
-        vec2(-50, 50),  // Bottom-left point
-        vec2(50, 50),   // Bottom-right point
-        ]),
+        
+		polygon([
+            vec2(0, -50),   // Top point
+            vec2(-50, 50),  // Bottom-left point
+            vec2(50, 50),   // Bottom-right point
             area(),
             outline(4),
             pos(width(), height() - FLOOR_HEIGHT),
