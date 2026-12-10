@@ -89,6 +89,7 @@ scene("game", () => {
     play("pumpHit")
     score.value += 100
 	score.text = score.value
+    spawnBumpy(enemy.idx)
   })
 
     // Collision
