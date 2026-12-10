@@ -71,7 +71,7 @@ scene("game", () => {
      function spawnBumpy() {
     add([
       sprite("bumpy"),
-      pos(60, rand(60, height() - FLOOR_HEIGHT - 20)),
+      pos(width(), rand(40, height() - FLOOR_HEIGHT - 60)),
       anchor("botleft"),
       area(),
       move(LEFT, SPEED),
