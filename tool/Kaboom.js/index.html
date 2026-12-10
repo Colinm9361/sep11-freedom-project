@@ -69,26 +69,24 @@ scene("game", () => {
 
     // adds my random sprite
     function spawnBumpy() {
-    add([
-    sprite("bumpy"),
-    pos(width(), rand(200, height() - FLOOR_HEIGHT - 10)),
-    anchor("botleft"),
-    area(),
-    move(LEFT, SPEED),
-    "bumpy",
-    ])
-    wait(rand(1, 3), spawnBumpy)
-    
+        add([
+        sprite("bumpy"),
+        pos(width(), rand(200, height() - FLOOR_HEIGHT - 10)),
+        anchor("botleft"),
+        area(),
+        move(LEFT, SPEED),
+        "bumpy",
+        ])
+        wait(rand(1, 3), spawnBumpy)
 
-  spawnBumpy()
-
-  player.onCollide("bumpy", (b) => {
-    destroy(b)
-    play("pumpHit")
-    score += 100
-    scorelabel.text = "score" + score
-  })
+        player.onCollide("bumpy", (b) => {
+        destroy(b)
+        play("pumpHit")
+        score += 100
+        scorelabel.text = "score" + score
+        })
     }
+     spawnBumpy()
 
     // Collision
     player.onCollide("tree", () => {
