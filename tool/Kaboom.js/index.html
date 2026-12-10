@@ -86,7 +86,7 @@ scene("game", () => {
      player.onCollide("bumpy", (b) => {
 		destroy(b)
 		play("pump")
-		score.value += 1
+		score.value += 100
 		score.text = score.value
 		genBump(b.idx)
 	})
