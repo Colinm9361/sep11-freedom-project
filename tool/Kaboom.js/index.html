@@ -76,8 +76,9 @@ scene("game", () => {
     area(),
     move(LEFT, SPEED),
     "bumpy",
-
     ]);
+    
+    wait(rand(1, 3), bumpy)
 
     player.onCollide("bumpy", (pt) => {
     score += 100
