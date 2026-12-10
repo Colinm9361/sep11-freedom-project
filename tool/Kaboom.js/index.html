@@ -68,28 +68,24 @@ scene("game", () => {
     spawnTree()
 
     // adds my random sprite
-     function spawnBumpy() {
-    add([
-      sprite("bumpy"),
-      pos(width(), rand(200, height() - FLOOR_HEIGHT - 10)),
-      anchor("botleft"),
-      area(),
-      move(LEFT, SPEED),
-      "enemy",
-    ])
-    wait(rand(1, 3), spawnBumpy)
-     }
+    const spawnBumpy = add([
+        sprite("bumpy"),
+        pos(width(), rand(200, height() - FLOOR_HEIGHT - 10)),
+        anchor("botleft"),
+        area(),
+        move(LEFT, SPEED),
+        "bumpy",
+        ])
+        wait(rand(1, 3), spawnBumpy)
+    
 
   spawnBumpy()
 
-     // Adds code so that when my potato collides with my random sprite, points will be added to the scoring
-
-  player.onCollide("enemy", (b) => {
+  player.onCollide("bumpy", (b) => {
     destroy(b)
     play("pumpHit")
-    score.value += 100
-	score.text = score.value
-    spawnBumpy(b.idx)
+    score += 100
+    scorelabel.text = "score" + score
   })
 
     // Collision
