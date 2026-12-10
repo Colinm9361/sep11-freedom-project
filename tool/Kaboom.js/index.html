@@ -51,7 +51,7 @@ scene("game", () => {
 
     function spawnTree() {
         add([
-			rect(48, rand(32, 96)),
+			rect(48, rand(40, 100)),
             area(),
             outline(4),
             pos(width(), height() - FLOOR_HEIGHT),
@@ -62,7 +62,7 @@ scene("game", () => {
         ])
 
         // Wait a random amount of time to spawn next tree
-        wait(rand(0.5, 1.5), spawnTree)
+        wait(rand(0.75, 1.5), spawnTree)
     }
 
     spawnTree()
