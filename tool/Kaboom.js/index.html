@@ -84,12 +84,12 @@ scene("game", () => {
 
      // Adds code so that when my potato collides with my random sprite, points will be added to the scoring
 
-  player.onCollide("enemy", (enemy) => {
-    destroy(enemy)
+  player.onCollide("enemy", (b) => {
+    destroy(b)
     play("pumpHit")
     score.value += 100
 	score.text = score.value
-    spawnBumpy(enemy.idx)
+    spawnBumpy(b.idx)
   })
 
     // Collision
