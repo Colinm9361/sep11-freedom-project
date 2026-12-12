@@ -106,8 +106,8 @@ scene("game", () => {
 
     spawnMuller()
 
-    player.onCollide("enemy", () => {
-        destroy()
+    player.onCollide("enemy", (enemy) => {
+        destroy(enemy)
         play("FREEDOM"),
 
     // Collision
