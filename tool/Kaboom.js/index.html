@@ -18,11 +18,12 @@ loadSprite("papa", "Sprites/papa.png")
 loadSprite("bumpy", "Sprites/bumpy.png")
 loadSound("pumpHit", "Sound/pump.mp3")
 loadSound("free", "Sound/eagle.mp3")
+loadSound("Pete", "pG.mp3")
 
 
 // Game Scene
 scene("game", () => {
-    setGravity(2400)
+    setGravity(2200)
 
     // Add player inside the scene (renamed to "player" so all functions for the sprite match)
     const player = add([
@@ -75,8 +76,9 @@ scene("game", () => {
     {
         add([
         sprite("bumpy"),
-        pos(width(), rand(300, height() - FLOOR_HEIGHT - 10)),
+        pos(width(), rand(300, height() - FLOOR_HEIGHT - 50)),
         anchor("botleft"),
+        scale(2),
         area(),
         move(LEFT, SPEED),
         "enemy",
@@ -91,18 +93,20 @@ scene("game", () => {
         play("pumpHit")
     })
 
+    // Second Sprite
     function spawnMuller()
     {
         add([
         sprite("Mule"),
         pos(1700, 300),
-        scale(0.1),
-        move(LEFT, 500),
+        scale(0.075),
+        move(LEFT, 800),
         area(),
         offscreen({ destroy: true }), // when it leaves the screen, it will die
+        play("free"),
         "Mull"
         ])
-        wait(rand(30, 30), spawnMuller)
+        wait(rand(10, 15), spawnMuller)
     }
 
     spawnMuller()
@@ -110,8 +114,9 @@ scene("game", () => {
     player.onCollide("Mull", (Mull) => {
         go("lose", score)
         destroy(Mull)
-        play("free")
+        play("Pete")
     })
+
     // Collision
     player.onCollide("tree", () => {
         go("lose", score)
