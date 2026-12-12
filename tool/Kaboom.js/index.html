@@ -96,8 +96,8 @@ scene("game", () => {
         sprite("Mule"),
         pos(10, 200),
         move(LEFT, 200),
-        "enemy"
         offscreen({ destroy: true }), // when it leaves the screen, it will die
+        "enemy"
         ]);
         wait(rand(10, 10), spawnMuller )
     }
