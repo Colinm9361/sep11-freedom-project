@@ -16,6 +16,7 @@ const SPEED = 500
 loadSprite("papa", "Sprites/papa.png")
 loadSprite("bumpy", "Sprites/bumpy.png")
 loadSound("pumpHit", "Sound/pump.mp3")
+loadSprite("Mule", "Sprites/Muller.png")
 
 // Game Scene
 scene("game", () => {
@@ -87,6 +88,18 @@ scene("game", () => {
     destroy(enemy)
     play("pumpHit")
   })
+
+  loadSprite("Mule", "/sprites/Muller.png");
+
+    // Moves right at 200 pixels per second
+    const enemy = add([
+        sprite("Mule"),
+        pos(0, 200),
+        move(LEFT, 200),
+        offscreen({ destroy: true }), // when it leaves the screen, it will die
+        wait(rand(10, 10), "Mule")
+
+    ]);
 
     // Collision
     player.onCollide("tree", () => {
