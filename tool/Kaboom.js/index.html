@@ -17,6 +17,7 @@ loadSprite("Mule", "Sprites/Muller.png")
 loadSprite("papa", "Sprites/papa.png")
 loadSprite("bumpy", "Sprites/bumpy.png")
 loadSound("pumpHit", "Sound/pump.mp3")
+loadSound("FREEDOM", "Sound/eagle-screech.mp3")
 
 
 // Game Scene
@@ -74,7 +75,7 @@ scene("game", () => {
     {
         add([
         sprite("bumpy"),
-        pos(width(), rand(200, height() - FLOOR_HEIGHT - 10)),
+        pos(width(), rand(300, height() - FLOOR_HEIGHT - 10)),
         anchor("botleft"),
         area(),
         move(LEFT, SPEED),
@@ -94,15 +95,20 @@ scene("game", () => {
     {
         add([
         sprite("Mule"),
-        pos(10, 200),
-        move(LEFT, 200),
+        pos(1700, 300),
+        scale(0.1),
+        move(LEFT, 500),
         offscreen({ destroy: true }), // when it leaves the screen, it will die
+        play("FREEDOM"),
         "enemy"
         ]);
-        wait(rand(10, 10), spawnMuller )
+        wait(rand(30, 30), spawnMuller )
     }
 
     spawnMuller()
+
+    // player.onCollide("enemy", (M) => {
+    //     destroy(M)
 
     // Collision
     player.onCollide("tree", () => {
