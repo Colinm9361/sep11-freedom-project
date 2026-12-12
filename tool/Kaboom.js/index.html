@@ -98,6 +98,7 @@ scene("game", () => {
         pos(1700, 300),
         scale(0.1),
         move(LEFT, 500),
+        area(),
         offscreen({ destroy: true }), // when it leaves the screen, it will die
         "Mull"
         ])
@@ -107,9 +108,10 @@ scene("game", () => {
     spawnMuller()
 
     player.onCollide("Mull", (Mull) => {
+        go("lose", score)
         destroy(Mull)
-        play("free"),
-
+        play("free")
+    })
     // Collision
     player.onCollide("tree", () => {
         go("lose", score)
