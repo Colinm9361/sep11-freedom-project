@@ -97,8 +97,8 @@ scene("game", () => {
         pos(10, 200),
         move(LEFT, 200),
         offscreen({ destroy: true }), // when it leaves the screen, it will die
-        wait(rand(10, 10), spawnMuller )
         ]);
+        wait(rand(10, 10), spawnMuller )
     }
 
     spawnMuller()
