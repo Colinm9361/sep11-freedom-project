@@ -103,7 +103,6 @@ scene("game", () => {
         move(LEFT, 800),
         area(),
         offscreen({ destroy: true }), // when it leaves the screen, it will die
-        play("free"),
         "Mull"
         ])
         wait(rand(10, 15), spawnMuller)
@@ -114,6 +113,7 @@ scene("game", () => {
     player.onCollide("Mull", (Mull) => {
         go("lose", score)
         destroy(Mull)
+        play("free"),
         // play("Pete")
     })
 
