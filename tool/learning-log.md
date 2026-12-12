@@ -25,6 +25,12 @@
 ### Nov/28/26:
 * After setting up my new sprite, I added a new sprite, and added sound to it upon touch. Like, `player.onCollide("enemy", (enemy) => {destroy(enemy)play("pumpHit")})` & `loadSound("pumpHit", "Sound/pump.mp3")` which loads a sound to my entity.
 
+### Dec/12/26
+* Today, while working on my tool, I learnt three things: 1) `Scale()` , 2) `ofscreen( { destroy: } )` , and 3) `move(dir,#)` . I found that scale allows me to, as the name implies, scale my sprites. Either smaller or bigger, all to my depended liking. ofscreen was useful to know for whenever something passes the screen, it'll just destroy itself, which may be useful to reduce lag. I know how move works, but now adding a number to the second part as I did onto the game, it now moves on its own against the speed of the game, or faster, as I used on my newest sprite of Mr Mueller.
+
+### / /
+
+
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
