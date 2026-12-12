@@ -17,7 +17,7 @@ loadSprite("Mule", "Sprites/Muller.png")
 loadSprite("papa", "Sprites/papa.png")
 loadSprite("bumpy", "Sprites/bumpy.png")
 loadSound("pumpHit", "Sound/pump.mp3")
-loadSound("FREEDOM", "Sound/eagle-screech.mp3")
+loadSound("fleedam", "Sound/eagle.mp3")
 
 
 // Game Scene
@@ -99,15 +99,15 @@ scene("game", () => {
         scale(0.1),
         move(LEFT, 500),
         offscreen({ destroy: true }), // when it leaves the screen, it will die
-        ]);
-        wait(rand(30, 30), spawnMuller )
+        ])
+        wait(rand(30, 30), spawnMuller)
     }
 
     spawnMuller()
 
     player.onCollide("Mule", (M) => {
         destroy(M)
-        play("FREEDOM"),
+        play("fleedam"),
 
     // Collision
     player.onCollide("tree", () => {
