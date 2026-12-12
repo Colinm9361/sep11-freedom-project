@@ -82,17 +82,15 @@ scene("game", () => {
         wait(rand(1, 3), spawnBumpy)
     }
 
-  spawnBumpy()
+    spawnBumpy()
 
-  player.onCollide("enemy", (enemy) => {
-    destroy(enemy)
-    play("pumpHit")
-  })
-
-  loadSprite("Mule", "Sprites/Muller.png");
+    player.onCollide("enemy", (enemy) => {
+        destroy(enemy)
+        play("pumpHit")
+    })
 
     // Moves right at 200 pixels per second
-    const enemy = add([
+     const enemy = add([
         sprite("Mule"),
         pos(0, 200),
         move(LEFT, 200),
