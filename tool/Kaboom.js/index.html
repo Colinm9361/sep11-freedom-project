@@ -81,6 +81,7 @@ scene("game", () => {
         scale(2),
         area(),
         move(LEFT, SPEED),
+        offscreen({ destroy: true }),
         "enemy",
         ])
         wait(rand(1, 3), spawnBumpy)
