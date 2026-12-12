@@ -99,15 +99,16 @@ scene("game", () => {
         scale(0.1),
         move(LEFT, 500),
         offscreen({ destroy: true }), // when it leaves the screen, it will die
+        "Mull"
         ])
         wait(rand(30, 30), spawnMuller)
     }
 
     spawnMuller()
 
-    // player.onCollide("Mule", (M) => {
-    //     destroy(M)
-    //     play("free"),
+    player.onCollide("Mull", (Mull) => {
+        destroy(Mull)
+        play("free"),
 
     // Collision
     player.onCollide("tree", () => {
