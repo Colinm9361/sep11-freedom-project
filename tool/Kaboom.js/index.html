@@ -17,7 +17,7 @@ loadSprite("Mule", "Sprites/Muller.png")
 loadSprite("papa", "Sprites/papa.png")
 loadSprite("bumpy", "Sprites/bumpy.png")
 loadSound("pumpHit", "Sound/pump.mp3")
-loadSound("fleedam", "Sound/eagle.mp3")
+loadSound("free", "Sound/eagle.mp3")
 
 
 // Game Scene
@@ -107,7 +107,7 @@ scene("game", () => {
 
     player.onCollide("Mule", (M) => {
         destroy(M)
-        play("fleedam"),
+        play("free"),
 
     // Collision
     player.onCollide("tree", () => {
