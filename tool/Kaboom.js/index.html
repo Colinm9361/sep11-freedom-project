@@ -13,10 +13,11 @@ const JUMP_FORCE = 960
 const SPEED = 500
 
 // Load assets 
+loadSprite("Mule", "Sprites/Muller.png")
 loadSprite("papa", "Sprites/papa.png")
 loadSprite("bumpy", "Sprites/bumpy.png")
 loadSound("pumpHit", "Sound/pump.mp3")
-loadSprite("Mule", "Sprites/Muller.png")
+
 
 // Game Scene
 scene("game", () => {
@@ -89,13 +90,13 @@ scene("game", () => {
         play("pumpHit")
     })
 
-    // Moves right at 200 pixels per second
-    function spawnMuller ()
+    function spawnMuller()
     {
         add([
         sprite("Mule"),
         pos(10, 200),
         move(LEFT, 200),
+        "enemy"
         offscreen({ destroy: true }), // when it leaves the screen, it will die
         ]);
         wait(rand(10, 10), spawnMuller )
